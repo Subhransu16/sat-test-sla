@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form Validation</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+     <script>
+        function validateForm() {
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            document.getElementById("usernameError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+
+            let valid = true;
+
+            if (username.trim() === "") {
+                document.getElementById("usernameError").innerHTML = "Username is required";
+                valid = false;
+            }
+
+            if (password.trim() === "") {
+                document.getElementById("passwordError").innerHTML = "Password is required";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <form onsubmit="return validateForm()">
+        <label>Username:</label><br>
+        <input type="text" id="username">
+        <div id="usernameError" class="error"></div>
+
+        <br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password">
+        <div id="passwordError" class="error"></div>
+
+        <br>
+
+        <input type="submit" value="Login">
+    </form>
+
+   
+</body>
+</html>

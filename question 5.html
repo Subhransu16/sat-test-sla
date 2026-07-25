@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Match Validation</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+        }
+    </style>
+    
+    <script>
+        function checkPassword() {
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let message = document.getElementById("message");
+            let submitBtn = document.getElementById("submitBtn");
+
+            if (confirmPassword === "") {
+                message.innerHTML = "";
+                submitBtn.disabled = true;
+                return;
+            }
+
+            if (password === confirmPassword) {
+                message.innerHTML = "Passwords match";
+                message.className = "success";
+                submitBtn.disabled = false;
+            } else {
+                message.innerHTML = "Passwords do not match";
+                message.className = "error";
+                submitBtn.disabled = true;
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Create Account</h2>
+
+    <form>
+        <label>Password:</label><br>
+        <input type="password" id="password" onkeyup="checkPassword()">
+        <br><br>
+
+        <label>Confirm Password:</label><br>
+        <input type="password" id="confirmPassword" onkeyup="checkPassword()">
+        <br>
+
+        <div id="message"></div>
+        <br>
+
+        <input type="submit" id="submitBtn" value="Submit" disabled>
+    </form>
+
+
+</body>
+</html>
